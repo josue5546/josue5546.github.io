@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,6 +6,7 @@
   <meta name="description" content="Independent consulting and data analytics portfolio: business problem-solving, SQL, Python, Power BI, statistical analysis and evidence-based recommendations.">
   <meta name="theme-color" content="#10263b">
   <title>Business & Data Analytics Portfolio | Evidence to Decisions</title>
+
   <style>
     :root {
       --navy:#10263b; --navy2:#193850; --teal:#087f77; --mint:#b6f1dc;
@@ -14,6 +14,7 @@
       --line:#dae6e7; --sand:#fff8ed; --orange:#b65636;
       --shadow:0 12px 35px rgba(16,38,59,.065);
     }
+
     *,*::before,*::after { box-sizing:border-box; }
     html { scroll-behavior:smooth; scroll-padding-top:90px; }
     body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.65 system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
@@ -28,10 +29,54 @@
     .brand-mark { width:32px; height:32px; border-radius:9px; display:grid; grid-template-columns:repeat(3,5px); align-items:end; justify-content:center; gap:3px; padding-bottom:8px; background:var(--navy); }
     .brand-mark i { display:block; width:5px; background:#63e1c0; border-radius:3px 3px 1px 1px; }
     .brand-mark i:nth-child(1){height:9px}.brand-mark i:nth-child(2){height:15px}.brand-mark i:nth-child(3){height:20px}
-    .nav-links { display:flex; align-items:center; gap:22px; }
+    .nav-links { display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
     .nav-links a { text-decoration:none; color:#405463; font-size:.86rem; font-weight:650; }
     .nav-links a:hover { color:var(--teal); }
     .nav-links .nav-cta { padding:9px 14px; border-radius:8px; background:#e9f6f2; color:#075e58; }
+
+    /* English / French language selector */
+
+    .language-switch {
+      display:inline-flex;
+      align-items:center;
+      flex-shrink:0;
+      gap:3px;
+      padding:3px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:#f5f8f8;
+    }
+
+    .language-switch button {
+      appearance:none;
+      border:none;
+      border-radius:5px;
+      background:transparent;
+      color:var(--muted);
+      padding:7px 10px;
+      font-family:inherit;
+      font-size:.75rem;
+      font-weight:750;
+      line-height:1.4;
+      cursor:pointer;
+      transition:background .2s,color .2s;
+    }
+
+    .language-switch button:hover {
+      color:var(--teal);
+      background:#e7f4f0;
+    }
+
+    .language-switch button.active {
+      background:var(--navy);
+      color:#ffffff;
+    }
+
+    .language-switch button:focus-visible {
+      outline:3px solid #15a69b;
+      outline-offset:3px;
+    }
+
     .hero { overflow:hidden; position:relative; background:linear-gradient(115deg,#10263b 0%,#153b50 60%,#0b605e 140%); color:#fff; }
     .hero::after { content:""; position:absolute; right:-130px; top:-210px; height:660px; width:660px; border-radius:50%; border:1px solid rgba(182,241,220,.13); box-shadow:0 0 0 115px rgba(182,241,220,.025),0 0 0 230px rgba(182,241,220,.018); pointer-events:none; }
     .hero-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr); gap:75px; align-items:center; padding:92px 0 100px; position:relative; z-index:1; }
@@ -128,6 +173,7 @@
     .contact-panel .btn { flex-shrink:0; }
     footer { border-top:1px solid var(--line); padding:24px 0 33px; color:#657985; font-size:.76rem; }
     .foot-row { display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+
     @media(max-width:980px) {
       .hero-grid { gap:28px; grid-template-columns:1.1fr .9fr; }
       .case-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
@@ -135,6 +181,7 @@
       .cap-grid { grid-template-columns:repeat(2,1fr); }
       .nav-links { gap:14px; }
     }
+
     @media(max-width:760px) {
       .wrap { width:min(100% - 32px,560px); }
       .site-header { position:relative; }
@@ -142,6 +189,7 @@
       .nav-links { width:100%; gap:14px; justify-content:space-between; flex-wrap:wrap; }
       .nav-links a { font-size:.75rem; }
       .nav-links .nav-cta { padding:4px 8px; }
+      .language-switch button { padding:5px 9px; font-size:.72rem; }
       .hero-grid { grid-template-columns:1fr; gap:35px; padding:61px 0; }
       .hero h1 { font-size:clamp(2.35rem,9vw,3.4rem); }
       .proof-card { max-width:100%; }
@@ -159,196 +207,1294 @@
       .contact-panel { align-items:start; flex-direction:column; padding:29px 25px; }
       .contact-section { padding-bottom:60px; }
     }
-    @media(max-width:480px){ .cap-grid {grid-template-columns:1fr;} .project-links {gap:9px 15px;} }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}
+
+    @media(max-width:480px) {
+      .cap-grid { grid-template-columns:1fr; }
+      .project-links { gap:9px 15px; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      .btn { transition:none; }
+      .btn:hover { transform:none; }
+      .language-switch button { transition:none; }
+    }
+
   </style>
 </head>
+
 <body>
+
   <a class="skip" href="#main">Skip to content</a>
+
+  <!-- NAVIGATION -->
+
   <header class="site-header">
     <div class="wrap nav">
+
       <a class="brand" href="#top" aria-label="Portfolio home">
-        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-mark" aria-hidden="true">
+          <i></i><i></i><i></i>
+        </span>
         <span>Consulting &amp; Data Analytics</span>
       </a>
+
       <nav class="nav-links" aria-label="Main navigation">
+
         <a href="#projects">Projects</a>
         <a href="#capabilities">Capabilities</a>
         <a href="#approach">Approach</a>
         <a href="#about">About</a>
         <a class="nav-cta" href="#contact">Get in touch ↗</a>
+
+        <!-- Language selector -->
+
+        <div class="language-switch" role="group" aria-label="Website language">
+
+          <button
+            type="button"
+            id="language-en"
+            class="active"
+            lang="en"
+            title="English"
+            aria-label="English"
+            aria-pressed="true"
+          >EN</button>
+
+          <button
+            type="button"
+            id="language-fr"
+            lang="fr"
+            title="Français"
+            aria-label="Français"
+            aria-pressed="false"
+          >FR</button>
+
+        </div>
+
       </nav>
     </div>
   </header>
+
   <main id="main">
+
+    <!-- HERO SECTION -->
+
     <div id="top" class="hero">
+
       <div class="wrap hero-grid">
+
         <div>
-          <div class="kicker"><span class="dot" aria-hidden="true"></span> Independent analytical portfolio</div>
-          <h1>Better business questions.<br><span>Stronger evidence.</span><br>Clearer decisions.</h1>
-          <p class="hero-copy">I combine business reasoning with SQL, Python, statistical analysis and Power BI to investigate operational problems, test what the data supports and present practical recommendations.</p>
-          <p class="skills-line">Business Analytics &nbsp;·&nbsp; Technology &amp; Operations &nbsp;·&nbsp; M&amp;A Intelligence</p>
-          <div class="actions">
-            <a class="btn btn-main" href="#projects">Explore 4 case studies <span aria-hidden="true">↘</span></a>
-            <a class="btn btn-outline" href="https://github.com/josue5546" target="_blank" rel="noopener noreferrer">View technical work <span aria-hidden="true">↗</span></a>
+
+          <div class="kicker">
+            <span class="dot" aria-hidden="true"></span> Independent analytical portfolio
           </div>
+
+          <h1>Better business questions.<br><span>Stronger evidence.</span><br>Clearer decisions.</h1>
+
+          <p class="hero-copy">I combine business reasoning with SQL, Python, statistical analysis and Power BI to investigate operational problems, test what the data supports and present practical recommendations.</p>
+
+          <p class="skills-line">Business Analytics &nbsp;·&nbsp; Technology &amp; Operations &nbsp;·&nbsp; M&amp;A Intelligence</p>
+
+          <div class="actions">
+
+            <a class="btn btn-main" href="#projects">Explore 4 case studies <span aria-hidden="true">↘</span></a>
+
+            <a class="btn btn-outline" href="https://github.com/josue5546" target="_blank" rel="noopener noreferrer">View technical work <span aria-hidden="true">↗</span></a>
+
+          </div>
+
           <p class="hero-note">Independent portfolio studies · Verifiable analysis · Clearly stated limitations</p>
+
         </div>
+
         <aside class="proof-card" aria-label="Evidence at a glance">
-          <div class="proof-top"><strong>Evidence at a glance</strong><span>4 case studies</span></div>
-          <div class="proof-row"><div class="proof-number">53.16 pp</div><p>Observed dissatisfaction gap: late versus on-time deliveries</p></div>
-          <div class="proof-row"><div class="proof-number">22.1h</div><p>Median historical IT incident resolution time</p></div>
-          <div class="proof-row"><div class="proof-number">42.71%</div><p>Month-to-month telecommunications customer churn</p></div>
-          <div class="proof-row"><div class="proof-number">3.09%</div><p>Phase II initiation among eligible EU merger cases</p></div>
+
+          <div class="proof-top">
+            <strong>Evidence at a glance</strong>
+            <span>4 case studies</span>
+          </div>
+
+          <div class="proof-row">
+            <div class="proof-number">53.16 pp</div>
+            <p>Observed dissatisfaction gap: late versus on-time deliveries</p>
+          </div>
+
+          <div class="proof-row">
+            <div class="proof-number">22.1h</div>
+            <p>Median historical IT incident resolution time</p>
+          </div>
+
+          <div class="proof-row">
+            <div class="proof-number">42.71%</div>
+            <p>Month-to-month telecommunications customer churn</p>
+          </div>
+
+          <div class="proof-row">
+            <div class="proof-number">3.09%</div>
+            <p>Phase II initiation among eligible EU merger cases</p>
+          </div>
+
         </aside>
+
       </div>
     </div>
+
+    <!-- ANALYTICAL APPROACH SUMMARY -->
+
     <div class="scope-band">
+
       <div class="wrap scope-grid" aria-label="Analytical approach summary">
-        <div class="scope-item"><span class="scope-number">01</span> Define the decision and the right metrics</div>
-        <div class="scope-item"><span class="scope-number">02</span> Validate data and test the evidence</div>
-        <div class="scope-item"><span class="scope-number">03</span> Communicate findings and proposed actions</div>
+
+        <div class="scope-item">
+          <span class="scope-number">01</span> Define the decision and the right metrics
+        </div>
+
+        <div class="scope-item">
+          <span class="scope-number">02</span> Validate data and test the evidence
+        </div>
+
+        <div class="scope-item">
+          <span class="scope-number">03</span> Communicate findings and proposed actions
+        </div>
+
       </div>
     </div>
+
+    <!-- PROJECTS SECTION -->
 
     <section id="projects" aria-labelledby="projects-title">
+
       <div class="wrap">
+
         <div class="section-heading">
+
           <div>
+
             <div class="kicker">Selected work</div>
+
             <h2 id="projects-title">Case studies built around real business questions</h2>
+
             <p>Each project connects the question, analysis and management implications. Detailed reports, dashboards and technical files are linked where available.</p>
+
           </div>
+
           <a class="section-link" href="https://github.com/josue5546" target="_blank" rel="noopener noreferrer">All GitHub repositories ↗</a>
+
         </div>
 
+        <!-- OLIST E-COMMERCE PROJECT -->
+
         <article class="feature" aria-labelledby="olist-title">
+
           <div class="feature-content">
+
             <div class="eyebrow-feature">Featured study · E-commerce operations</div>
+
             <h3 id="olist-title">Olist — Delivery Performance &amp; Customer Experience</h3>
+
             <p class="desc">What is associated with late delivery and poor customer experience, and where should marketplace management focus first? I used validated order, seller and review data to investigate fulfilment timings, geographical corridors, seller performance and dissatisfaction.</p>
-            <div class="tags"><span class="tag">MySQL</span><span class="tag">Python</span><span class="tag">Power BI</span><span class="tag">Logistic regression</span><span class="tag">Executive reporting</span></div>
-            <p class="decision-line"><strong>Evidence:</strong> 6.77% of 96,470 delivery-eligible orders were late. Among reviewed eligible orders, dissatisfaction was 62.47% for late deliveries versus 9.31% for on-time or early deliveries.</p>
-            <p class="decision-line"><strong>Proposed response:</strong> Investigate high-risk shipping corridors, strengthen seller-level monitoring and examine multi-seller customer journeys through measured pilots.</p>
-            <div class="project-links">
-              <a href="https://github.com/josue5546/olist-ecommerce-operations/tree/main/01_Executive_Materials" target="_blank" rel="noopener noreferrer">Executive presentation ↗</a>
-              <a href="https://github.com/josue5546/olist-ecommerce-operations/tree/main/02_Full_Report" target="_blank" rel="noopener noreferrer">Full report ↗</a>
-              <a href="https://github.com/josue5546/olist-ecommerce-operations" target="_blank" rel="noopener noreferrer">Code &amp; dashboard ↗</a>
+
+            <div class="tags">
+
+              <span class="tag">MySQL</span>
+              <span class="tag">Python</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">Logistic regression</span>
+              <span class="tag">Executive reporting</span>
+
             </div>
+
+            <p class="decision-line"><strong>Evidence:</strong> 6.77% of 96,470 delivery-eligible orders were late. Among reviewed eligible orders, dissatisfaction was 62.47% for late deliveries versus 9.31% for on-time or early deliveries.</p>
+
+            <p class="decision-line"><strong>Proposed response:</strong> Investigate high-risk shipping corridors, strengthen seller-level monitoring and examine multi-seller customer journeys through measured pilots.</p>
+
+            <div class="project-links">
+
+              <a href="https://github.com/josue5546/olist-ecommerce-operations/tree/main/01_Executive_Materials" target="_blank" rel="noopener noreferrer">Executive presentation ↗</a>
+
+              <a href="https://github.com/josue5546/olist-ecommerce-operations/tree/main/02_Full_Report" target="_blank" rel="noopener noreferrer">Full report ↗</a>
+
+              <a href="https://github.com/josue5546/olist-ecommerce-operations" target="_blank" rel="noopener noreferrer">Code &amp; dashboard ↗</a>
+
+            </div>
+
           </div>
+
           <div class="feature-viz">
+
             <span class="viz-label">Observed customer experience</span>
+
             <div class="viz-title">Dissatisfied review rate by delivery status</div>
-            <div class="bar-head"><span>Late deliveries</span><strong>62.47%</strong></div>
-            <div class="bar-track" role="img" aria-label="62.47 percent of reviewed late deliveries were dissatisfied"><div class="bar-fill" style="width:62.47%"></div></div>
-            <div class="bar-head"><span>On-time / early</span><strong>9.31%</strong></div>
-            <div class="bar-track" role="img" aria-label="9.31 percent of reviewed on-time or early deliveries were dissatisfied"><div class="bar-fill ontime" style="width:9.31%"></div></div>
-            <div class="viz-foot"><strong>53.16 pp</strong><span>Observed gap in dissatisfied review rates</span></div>
+
+            <div class="bar-head">
+              <span>Late deliveries</span>
+              <strong>62.47%</strong>
+            </div>
+
+            <div class="bar-track" role="img" aria-label="62.47 percent of reviewed late deliveries were dissatisfied">
+              <div class="bar-fill" style="width:62.47%"></div>
+            </div>
+
+            <div class="bar-head">
+              <span>On-time / early</span>
+              <strong>9.31%</strong>
+            </div>
+
+            <div class="bar-track" role="img" aria-label="9.31 percent of reviewed on-time or early deliveries were dissatisfied">
+              <div class="bar-fill ontime" style="width:9.31%"></div>
+            </div>
+
+            <div class="viz-foot">
+              <strong>53.16 pp</strong>
+              <span>Observed gap in dissatisfied review rates</span>
+            </div>
+
             <p class="viz-caveat">Historical, observational association — not a causal estimate. Rates use reviewed, delivery-eligible orders.</p>
+
           </div>
+
         </article>
 
         <div class="case-grid">
+
+          <!-- IT SERVICE MANAGEMENT PROJECT -->
+
           <article class="case" aria-labelledby="itsm-title">
+
             <div class="case-type">Technology &amp; digital transformation</div>
+
             <h3 id="itsm-title">IT Incident Operations &amp; Service Improvement</h3>
+
             <p>Examined resolution times, handling events and support-team routing across an IT service event log to identify operational improvement opportunities.</p>
+
             <div class="case-metrics">
-              <div class="case-metric"><strong>24,918</strong><span>Incidents analysed</span></div>
-              <div class="case-metric"><strong>22.1h</strong><span>Median resolution time</span></div>
+
+              <div class="case-metric">
+                <strong>24,918</strong>
+                <span>Incidents analysed</span>
+              </div>
+
+              <div class="case-metric">
+                <strong>22.1h</strong>
+                <span>Median resolution time</span>
+              </div>
+
             </div>
+
             <div class="case-implication"><strong>Proposed action:</strong> Review repeated handling and routing ownership; assess changes through a controlled 12-week pilot.</div>
-            <div class="tags"><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Process analysis</span></div>
-            <div class="project-links"><a href="https://github.com/josue5546/IT-Incident-Operations-Consulting" target="_blank" rel="noopener noreferrer">View case study &amp; evidence ↗</a></div>
+
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">Process analysis</span>
+            </div>
+
+            <div class="project-links">
+
+              <a href="https://github.com/josue5546/IT-Incident-Operations-Consulting" target="_blank" rel="noopener noreferrer">View case study &amp; evidence ↗</a>
+
+            </div>
+
           </article>
+
+          <!-- EU MERGER CONTROL PROJECT -->
 
           <article class="case" aria-labelledby="merger-title">
+
             <div class="case-type">M&amp;A / Regulatory intelligence</div>
+
             <h3 id="merger-title">EU Merger Control &amp; Due Diligence</h3>
+
             <p>Explored historical European Commission merger case records, regulatory outcomes, observed review intervals and sector-level patterns relevant to acquisition planning.</p>
+
             <div class="case-metrics">
-              <div class="case-metric"><strong>3.09%</strong><span>Phase II initiation among eligible cases</span></div>
-              <div class="case-metric"><strong>31 / 173</strong><span>Median observed Phase I / II intervals (days)</span></div>
+
+              <div class="case-metric">
+                <strong>3.09%</strong>
+                <span>Phase II initiation among eligible cases</span>
+              </div>
+
+              <div class="case-metric">
+                <strong>31 / 173</strong>
+                <span>Median observed Phase I / II intervals (days)</span>
+              </div>
+
             </div>
+
             <div class="case-implication"><strong>Proposed action:</strong> Prepare filing and review-timing contingencies as part of regulatory due diligence.</div>
-            <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">M&amp;A strategy</span></div>
-            <div class="project-links"><a href="https://github.com/josue5546/eu-merger-control-regulatory-intelligence" target="_blank" rel="noopener noreferrer">View case study &amp; evidence ↗</a></div>
+
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Python</span>
+              <span class="tag">M&amp;A strategy</span>
+            </div>
+
+            <div class="project-links">
+
+              <a href="https://github.com/josue5546/eu-merger-control-regulatory-intelligence" target="_blank" rel="noopener noreferrer">View case study &amp; evidence ↗</a>
+
+            </div>
+
           </article>
+
+          <!-- TELECOM CUSTOMER CHURN PROJECT -->
 
           <article class="case" aria-labelledby="telco-title">
+
             <div class="case-type">Customer analytics &amp; retention</div>
+
             <h3 id="telco-title">Telecom Customer Churn &amp; Retention Strategy</h3>
+
             <p>Analysed customer characteristics, tenure and contract segments to identify higher-churn groups and develop a testable retention approach.</p>
+
             <div class="case-metrics">
-              <div class="case-metric"><strong>26.54%</strong><span>Overall historical churn</span></div>
-              <div class="case-metric"><strong>42.71%</strong><span>Month-to-month contract churn</span></div>
+
+              <div class="case-metric">
+                <strong>26.54%</strong>
+                <span>Overall historical churn</span>
+              </div>
+
+              <div class="case-metric">
+                <strong>42.71%</strong>
+                <span>Month-to-month contract churn</span>
+              </div>
+
             </div>
+
             <div class="case-implication"><strong>Proposed action:</strong> Test a targeted first-year retention pilot; effectiveness and benefits remain unverified.</div>
-            <div class="tags"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Predictive modelling</span></div>
-            <div class="project-links"><a href="https://github.com/josue5546/telco-customer-churn-analysis" target="_blank" rel="noopener noreferrer">View case study &amp; evidence ↗</a></div>
+
+            <div class="tags">
+              <span class="tag">SQL</span>
+              <span class="tag">Python</span>
+              <span class="tag">Predictive modelling</span>
+            </div>
+
+            <div class="project-links">
+
+              <a href="https://github.com/josue5546/telco-customer-churn-analysis" target="_blank" rel="noopener noreferrer">View case study &amp; evidence ↗</a>
+
+            </div>
+
           </article>
+
         </div>
+
         <p class="section-note">All four studies are independent analyses of historical datasets, not client commissions. Findings are observational unless stated otherwise, and recommendations have not been implemented.</p>
+
       </div>
+
     </section>
+
+    <!-- CAPABILITIES SECTION -->
 
     <section class="capabilities" id="capabilities" aria-labelledby="capabilities-title">
+
       <div class="wrap">
+
         <div class="section-heading">
-          <div><div class="kicker">Capabilities demonstrated</div><h2 id="capabilities-title">More than a list of software tools</h2><p>My projects show how I move from an uncertain business problem to a clear, defensible recommendation.</p></div>
+
+          <div>
+
+            <div class="kicker">Capabilities demonstrated</div>
+
+            <h2 id="capabilities-title">More than a list of software tools</h2>
+
+            <p>My projects show how I move from an uncertain business problem to a clear, defensible recommendation.</p>
+
+          </div>
+
         </div>
+
         <div class="cap-grid">
-          <div class="cap"><span class="cap-icon">01</span><h3>Define the problem</h3><p>Translate a broad concern into decision questions, metrics, hypotheses and an appropriate analytical scope.</p></div>
-          <div class="cap"><span class="cap-icon">02</span><h3>Prepare &amp; validate data</h3><p>Clean datasets, build relational tables, test joins and verify populations with Power Query and SQL.</p></div>
-          <div class="cap"><span class="cap-icon">03</span><h3>Test the evidence</h3><p>Use Python, statistical tests and sensitivity checks to distinguish useful patterns from unsupported claims.</p></div>
-          <div class="cap"><span class="cap-icon">04</span><h3>Communicate the decision</h3><p>Create Power BI dashboards, executive presentations and reports with realistic next steps and caveats.</p></div>
+
+          <div class="cap">
+
+            <span class="cap-icon">01</span>
+
+            <h3>Define the problem</h3>
+
+            <p>Translate a broad concern into decision questions, metrics, hypotheses and an appropriate analytical scope.</p>
+
+          </div>
+
+          <div class="cap">
+
+            <span class="cap-icon">02</span>
+
+            <h3>Prepare &amp; validate data</h3>
+
+            <p>Clean datasets, build relational tables, test joins and verify populations with Power Query and SQL.</p>
+
+          </div>
+
+          <div class="cap">
+
+            <span class="cap-icon">03</span>
+
+            <h3>Test the evidence</h3>
+
+            <p>Use Python, statistical tests and sensitivity checks to distinguish useful patterns from unsupported claims.</p>
+
+          </div>
+
+          <div class="cap">
+
+            <span class="cap-icon">04</span>
+
+            <h3>Communicate the decision</h3>
+
+            <p>Create Power BI dashboards, executive presentations and reports with realistic next steps and caveats.</p>
+
+          </div>
+
         </div>
+
       </div>
+
     </section>
+
+    <!-- WORKING APPROACH SECTION -->
 
     <section id="approach" aria-labelledby="approach-title">
+
       <div class="wrap">
+
         <div class="section-heading">
-          <div><div class="kicker">Working approach</div><h2 id="approach-title">Transparent methods. Practical conclusions.</h2><p>I aim to make the reasoning behind each finding as accessible as the final dashboard.</p></div>
+
+          <div>
+
+            <div class="kicker">Working approach</div>
+
+            <h2 id="approach-title">Transparent methods. Practical conclusions.</h2>
+
+            <p>I aim to make the reasoning behind each finding as accessible as the final dashboard.</p>
+
+          </div>
+
         </div>
+
         <div class="method-grid">
+
           <div class="method-panel">
+
             <h3>What you can inspect</h3>
+
             <ul>
+
               <li>Business questions, definitions and explicit eligibility rules.</li>
+
               <li>SQL queries, Python notebooks and documented validation checks.</li>
+
               <li>Reports and dashboards that separate results from suggestions.</li>
+
               <li>Important data limitations and areas requiring further testing.</li>
+
             </ul>
+
           </div>
+
           <div class="method-panel">
+
             <h3>How I use generative AI</h3>
+
             <p>I use ChatGPT to support problem structuring, code development, troubleshooting, analysis interpretation and presentation drafting.</p>
+
             <p>I carry out the implementation in the analytical tools, check outputs against the underlying data and remain responsible for the final conclusions. AI is part of my workflow, not a substitute for verification.</p>
+
           </div>
+
         </div>
+
       </div>
+
     </section>
+
+    <!-- ABOUT SECTION -->
 
     <section id="about" class="about-me" aria-labelledby="about-title">
+
       <div class="wrap about-grid">
-        <div><div class="kicker">About</div><h2 id="about-title">Business thinking meets technical analysis</h2></div>
-        <div class="about-copy">
-          <p>My academic background is in Business &amp; Management and AI &amp; Data Science. I'm building a portfolio that brings those disciplines together through practical projects in operations, customer analytics, technology and M&amp;A-related research.</p>
-          <p>I focus on asking useful questions, validating the data before drawing conclusions, and explaining findings in a way that technical and non-technical audiences can both understand.</p>
+
+        <div>
+
+          <div class="kicker">About</div>
+
+          <h2 id="about-title">Business thinking meets technical analysis</h2>
+
         </div>
+
+        <div class="about-copy">
+
+          <p>My academic background is in Business &amp; Management and AI &amp; Data Science. I'm building a portfolio that brings those disciplines together through practical projects in operations, customer analytics, technology and M&amp;A-related research.</p>
+
+          <p>I focus on asking useful questions, validating the data before drawing conclusions, and explaining findings in a way that technical and non-technical audiences can both understand.</p>
+
+        </div>
+
       </div>
+
     </section>
 
+    <!-- CONTACT SECTION -->
+
     <section id="contact" class="contact-section" aria-labelledby="contact-title">
+
       <div class="wrap">
+
         <div class="contact-panel">
-          <div><h2 id="contact-title">Interested in the analysis behind the results?</h2><p>Explore the full repositories, reports, notebooks and presentations. I'm interested in opportunities where analytical work can support better business decisions.</p></div>
+
+          <div>
+
+            <h2 id="contact-title">Interested in the analysis behind the results?</h2>
+
+            <p>Explore the full repositories, reports, notebooks and presentations. I'm interested in opportunities where analytical work can support better business decisions.</p>
+
+          </div>
+
           <a class="btn btn-main" href="https://github.com/josue5546" target="_blank" rel="noopener noreferrer">Explore my GitHub <span aria-hidden="true">↗</span></a>
+
         </div>
+
       </div>
+
     </section>
+
   </main>
-  <footer><div class="wrap foot-row"><span>Consulting &amp; Data Analytics Portfolio · Built with GitHub Pages</span><span>Independent work · Evidence-first communication</span></div></footer>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="wrap foot-row">
+
+      <span>Consulting &amp; Data Analytics Portfolio · Built with GitHub Pages</span>
+
+      <span>Independent work · Evidence-first communication</span>
+
+    </div>
+
+  </footer>
+
+
+  <!-- =========================================
+       ENGLISH / FRENCH TRANSLATION SYSTEM
+       ========================================= -->
+
+  <script>
+
+  (function () {
+
+    const translations = {
+
+      /* NAVIGATION */
+
+      "Skip to content":
+        "Aller au contenu",
+
+      "Consulting & Data Analytics":
+        "Conseil & analyse de données",
+
+      "Projects":
+        "Projets",
+
+      "Capabilities":
+        "Compétences",
+
+      "Approach":
+        "Méthodologie",
+
+      "About":
+        "À propos",
+
+      "Get in touch ↗":
+        "Contact ↗",
+
+
+      /* HERO SECTION */
+
+      "Independent analytical portfolio":
+        "Portfolio indépendant d'analyse de données",
+
+      "Better business questions.":
+        "Les bonnes questions métier.",
+
+      "Stronger evidence.":
+        "Des analyses plus solides.",
+
+      "Clearer decisions.":
+        "Des décisions plus éclairées.",
+
+      "I combine business reasoning with SQL, Python, statistical analysis and Power BI to investigate operational problems, test what the data supports and present practical recommendations.":
+        "Je combine la réflexion métier avec SQL, Python, l'analyse statistique et Power BI pour étudier des problématiques opérationnelles, vérifier les constats à partir des données et formuler des recommandations concrètes.",
+
+      "Business Analytics · Technology & Operations · M&A Intelligence":
+        "Analyse métier · Technologie et opérations · Analyse des fusions-acquisitions",
+
+      "Explore 4 case studies":
+        "Découvrir les 4 études de cas",
+
+      "View technical work":
+        "Consulter les travaux techniques",
+
+      "Independent portfolio studies · Verifiable analysis · Clearly stated limitations":
+        "Études indépendantes · Analyses vérifiables · Limites clairement identifiées",
+
+
+      /* KEY FINDINGS */
+
+      "Evidence at a glance":
+        "Résultats clés en un coup d'œil",
+
+      "4 case studies":
+        "4 études de cas",
+
+      "53.16 pp":
+        "53,16 pts",
+
+      "Observed dissatisfaction gap: late versus on-time deliveries":
+        "Écart d'insatisfaction observé entre les livraisons en retard et celles effectuées dans les délais",
+
+      "22.1h":
+        "22,1 h",
+
+      "Median historical IT incident resolution time":
+        "Temps médian historique de résolution des incidents informatiques",
+
+      "42.71%":
+        "42,71 %",
+
+      "Month-to-month telecommunications customer churn":
+        "Taux d'attrition des clients télécoms sous contrat mensuel",
+
+      "3.09%":
+        "3,09 %",
+
+      "Phase II initiation among eligible EU merger cases":
+        "Taux d'ouverture d'une procédure de phase II parmi les dossiers de concentration éligibles dans l'UE",
+
+
+      /* ANALYTICAL APPROACH SUMMARY */
+
+      "Define the decision and the right metrics":
+        "Définir la décision à prendre et les indicateurs pertinents",
+
+      "Validate data and test the evidence":
+        "Valider les données et vérifier les résultats",
+
+      "Communicate findings and proposed actions":
+        "Communiquer les résultats et les actions proposées",
+
+
+      /* PROJECTS SECTION */
+
+      "Selected work":
+        "Sélection de projets",
+
+      "Case studies built around real business questions":
+        "Des études de cas fondées sur des problématiques métier concrètes",
+
+      "Each project connects the question, analysis and management implications. Detailed reports, dashboards and technical files are linked where available.":
+        "Chaque projet établit un lien entre la problématique, l'analyse et les implications pour la prise de décision. Les rapports détaillés, tableaux de bord et fichiers techniques sont accessibles via les liens disponibles.",
+
+      "All GitHub repositories ↗":
+        "Tous les dépôts GitHub ↗",
+
+
+      /* OLIST E-COMMERCE PROJECT */
+
+      "Featured study · E-commerce operations":
+        "Étude à la une · Opérations e-commerce",
+
+      "Olist — Delivery Performance & Customer Experience":
+        "Olist — Performance des livraisons et expérience client",
+
+      "What is associated with late delivery and poor customer experience, and where should marketplace management focus first? I used validated order, seller and review data to investigate fulfilment timings, geographical corridors, seller performance and dissatisfaction.":
+        "Quels facteurs sont associés aux retards de livraison et à une expérience client dégradée, et quelles devraient être les priorités de la direction de la marketplace ? J'ai utilisé des données validées relatives aux commandes, aux vendeurs et aux avis clients pour analyser les délais de traitement et de livraison, les axes logistiques, la performance des vendeurs et l'insatisfaction client.",
+
+      "Logistic regression":
+        "Régression logistique",
+
+      "Executive reporting":
+        "Reporting stratégique",
+
+      "Evidence:":
+        "Résultats :",
+
+      "6.77% of 96,470 delivery-eligible orders were late. Among reviewed eligible orders, dissatisfaction was 62.47% for late deliveries versus 9.31% for on-time or early deliveries.":
+        "6,77 % des 96 470 commandes éligibles à l'analyse des livraisons ont été livrées en retard. Parmi les commandes éligibles ayant fait l'objet d'un avis, le taux d'insatisfaction atteignait 62,47 % pour les livraisons en retard, contre 9,31 % pour les livraisons effectuées à temps ou en avance.",
+
+      "Proposed response:":
+        "Recommandations :",
+
+      "Investigate high-risk shipping corridors, strengthen seller-level monitoring and examine multi-seller customer journeys through measured pilots.":
+        "Examiner les axes logistiques à risque, renforcer le suivi de la performance des vendeurs et étudier les parcours clients impliquant plusieurs vendeurs au moyen de projets pilotes dont les résultats seront mesurés.",
+
+      "Executive presentation ↗":
+        "Présentation de synthèse ↗",
+
+      "Full report ↗":
+        "Rapport complet ↗",
+
+      "Code & dashboard ↗":
+        "Code et tableau de bord ↗",
+
+
+      /* OLIST DATA VISUALISATION */
+
+      "Observed customer experience":
+        "Expérience client observée",
+
+      "Dissatisfied review rate by delivery status":
+        "Taux d'insatisfaction selon le statut de livraison",
+
+      "Late deliveries":
+        "Livraisons en retard",
+
+      "62.47%":
+        "62,47 %",
+
+      "On-time / early":
+        "À temps / en avance",
+
+      "9.31%":
+        "9,31 %",
+
+      "Observed gap in dissatisfied review rates":
+        "Écart observé entre les taux d'insatisfaction",
+
+      "Historical, observational association — not a causal estimate. Rates use reviewed, delivery-eligible orders.":
+        "Association observée sur des données historiques, ne constituant pas une estimation causale. Les taux sont calculés à partir des commandes éligibles à l'analyse des livraisons ayant fait l'objet d'un avis.",
+
+
+      /* IT SERVICE MANAGEMENT PROJECT */
+
+      "Technology & digital transformation":
+        "Technologie et transformation digitale",
+
+      "IT Incident Operations & Service Improvement":
+        "Gestion des incidents informatiques et amélioration des services IT",
+
+      "Examined resolution times, handling events and support-team routing across an IT service event log to identify operational improvement opportunities.":
+        "Analyse des délais de résolution, des événements de traitement et de l'affectation des incidents aux équipes de support à partir d'un journal d'événements IT, afin d'identifier des opportunités d'amélioration opérationnelle.",
+
+      "24,918":
+        "24 918",
+
+      "Incidents analysed":
+        "Incidents analysés",
+
+      "Median resolution time":
+        "Temps médian de résolution",
+
+      "Proposed action:":
+        "Action proposée :",
+
+      "Review repeated handling and routing ownership; assess changes through a controlled 12-week pilot.":
+        "Examiner les traitements répétés et les responsabilités liées à l'affectation des incidents, puis évaluer les changements au moyen d'un projet pilote contrôlé de 12 semaines.",
+
+      "Process analysis":
+        "Analyse des processus",
+
+      "View case study & evidence ↗":
+        "Consulter l'étude et les résultats ↗",
+
+
+      /* EU MERGER CONTROL PROJECT */
+
+      "M&A / Regulatory intelligence":
+        "Fusions-acquisitions / Analyse réglementaire",
+
+      "EU Merger Control & Due Diligence":
+        "Contrôle des concentrations dans l'UE et due diligence",
+
+      "Explored historical European Commission merger case records, regulatory outcomes, observed review intervals and sector-level patterns relevant to acquisition planning.":
+        "Analyse des dossiers historiques de concentration de la Commission européenne, des décisions réglementaires, des délais d'examen observés et des tendances sectorielles pertinentes pour la planification des acquisitions.",
+
+      "Phase II initiation among eligible cases":
+        "Taux d'ouverture d'une procédure de phase II parmi les dossiers éligibles",
+
+      "Median observed Phase I / II intervals (days)":
+        "Délais médians observés en phases I et II (jours)",
+
+      "Prepare filing and review-timing contingencies as part of regulatory due diligence.":
+        "Prévoir différents scénarios concernant la notification et les délais d'examen dans le cadre de la due diligence réglementaire.",
+
+      "M&A strategy":
+        "Stratégie de fusions-acquisitions",
+
+
+      /* TELECOM CUSTOMER CHURN PROJECT */
+
+      "Customer analytics & retention":
+        "Analyse et fidélisation client",
+
+      "Telecom Customer Churn & Retention Strategy":
+        "Attrition client et stratégie de fidélisation dans les télécoms",
+
+      "Analysed customer characteristics, tenure and contract segments to identify higher-churn groups and develop a testable retention approach.":
+        "Analyse des caractéristiques des clients, de leur ancienneté et des différents types de contrats afin d'identifier les segments présentant un risque d'attrition plus élevé et de définir une stratégie de fidélisation pouvant être évaluée.",
+
+      "26.54%":
+        "26,54 %",
+
+      "Overall historical churn":
+        "Taux d'attrition historique global",
+
+      "Month-to-month contract churn":
+        "Taux d'attrition des contrats mensuels",
+
+      "Test a targeted first-year retention pilot; effectiveness and benefits remain unverified.":
+        "Tester un programme pilote de fidélisation ciblant les clients durant leur première année. Son efficacité et ses bénéfices restent à vérifier.",
+
+      "Predictive modelling":
+        "Modélisation prédictive",
+
+      "All four studies are independent analyses of historical datasets, not client commissions. Findings are observational unless stated otherwise, and recommendations have not been implemented.":
+        "Les quatre études sont des analyses indépendantes de données historiques et ne correspondent pas à des missions réalisées pour des clients. Sauf indication contraire, les résultats sont observationnels et les recommandations n'ont pas été mises en œuvre.",
+
+
+      /* CAPABILITIES SECTION */
+
+      "Capabilities demonstrated":
+        "Compétences démontrées",
+
+      "More than a list of software tools":
+        "Au-delà de la maîtrise des outils techniques",
+
+      "My projects show how I move from an uncertain business problem to a clear, defensible recommendation.":
+        "Mes projets illustrent ma capacité à partir d'une problématique métier encore mal définie pour aboutir à une recommandation claire et solidement argumentée.",
+
+      "Define the problem":
+        "Définir la problématique",
+
+      "Translate a broad concern into decision questions, metrics, hypotheses and an appropriate analytical scope.":
+        "Transformer une problématique générale en questions d'aide à la décision, en indicateurs, en hypothèses et en un périmètre d'analyse adapté.",
+
+      "Prepare & validate data":
+        "Préparer et valider les données",
+
+      "Clean datasets, build relational tables, test joins and verify populations with Power Query and SQL.":
+        "Nettoyer les jeux de données, construire des tables relationnelles, tester les jointures et vérifier les populations analysées à l'aide de Power Query et SQL.",
+
+      "Test the evidence":
+        "Vérifier la solidité des résultats",
+
+      "Use Python, statistical tests and sensitivity checks to distinguish useful patterns from unsupported claims.":
+        "Utiliser Python, des tests statistiques et des analyses de sensibilité pour distinguer les tendances pertinentes des conclusions insuffisamment étayées.",
+
+      "Communicate the decision":
+        "Communiquer pour faciliter la décision",
+
+      "Create Power BI dashboards, executive presentations and reports with realistic next steps and caveats.":
+        "Créer des tableaux de bord Power BI, des présentations à destination des décideurs et des rapports intégrant des recommandations réalistes et les limites de l'analyse.",
+
+
+      /* WORKING APPROACH SECTION */
+
+      "Working approach":
+        "Méthodologie de travail",
+
+      "Transparent methods. Practical conclusions.":
+        "Des méthodes transparentes. Des conclusions concrètes.",
+
+      "I aim to make the reasoning behind each finding as accessible as the final dashboard.":
+        "Mon objectif est de rendre le raisonnement qui sous-tend chaque résultat aussi accessible que le tableau de bord final.",
+
+      "What you can inspect":
+        "Éléments consultables et vérifiables",
+
+      "Business questions, definitions and explicit eligibility rules.":
+        "Problématiques métier, définitions et critères d'éligibilité clairement établis.",
+
+      "SQL queries, Python notebooks and documented validation checks.":
+        "Requêtes SQL, notebooks Python et contrôles de validation documentés.",
+
+      "Reports and dashboards that separate results from suggestions.":
+        "Rapports et tableaux de bord distinguant les résultats des recommandations.",
+
+      "Important data limitations and areas requiring further testing.":
+        "Principales limites des données et axes nécessitant des analyses complémentaires.",
+
+      "How I use generative AI":
+        "Comment j'utilise l'intelligence artificielle générative",
+
+      "I use ChatGPT to support problem structuring, code development, troubleshooting, analysis interpretation and presentation drafting.":
+        "J'utilise ChatGPT pour m'accompagner dans la structuration des problématiques, le développement du code, la résolution des difficultés techniques, l'interprétation des analyses et la préparation des présentations.",
+
+      "I carry out the implementation in the analytical tools, check outputs against the underlying data and remain responsible for the final conclusions. AI is part of my workflow, not a substitute for verification.":
+        "Je réalise moi-même la mise en œuvre dans les outils d'analyse, je vérifie les résultats à partir des données sources et je reste responsable des conclusions finales. L'intelligence artificielle fait partie de ma méthode de travail, mais ne remplace pas la vérification.",
+
+
+      /* ABOUT SECTION */
+
+      "Business thinking meets technical analysis":
+        "À la croisée de la réflexion métier et de l'analyse technique",
+
+      "My academic background is in Business & Management and AI & Data Science. I'm building a portfolio that brings those disciplines together through practical projects in operations, customer analytics, technology and M&A-related research.":
+        "Mon parcours universitaire associe la gestion et le management des entreprises (Business & Management) à l'intelligence artificielle et à la science des données (AI & Data Science). Je développe un portfolio réunissant ces disciplines à travers des projets pratiques dans les domaines des opérations, de l'analyse client, de la technologie et de la recherche liée aux fusions-acquisitions.",
+
+      "I focus on asking useful questions, validating the data before drawing conclusions, and explaining findings in a way that technical and non-technical audiences can both understand.":
+        "J'accorde une importance particulière à la formulation de questions pertinentes, à la validation des données avant de tirer des conclusions et à la communication des résultats de manière compréhensible pour des interlocuteurs techniques comme non techniques.",
+
+
+      /* CONTACT SECTION */
+
+      "Interested in the analysis behind the results?":
+        "Vous souhaitez approfondir les analyses présentées ?",
+
+      "Explore the full repositories, reports, notebooks and presentations. I'm interested in opportunities where analytical work can support better business decisions.":
+        "Découvrez l'ensemble des dépôts GitHub, rapports, notebooks et présentations. Je suis intéressé par des opportunités professionnelles où l'analyse de données contribue à améliorer la prise de décision en entreprise.",
+
+      "Explore my GitHub":
+        "Découvrir mon GitHub",
+
+
+      /* FOOTER */
+
+      "Consulting & Data Analytics Portfolio · Built with GitHub Pages":
+        "Portfolio de conseil et d'analyse de données · Créé avec GitHub Pages",
+
+      "Independent work · Evidence-first communication":
+        "Travaux indépendants · Communication fondée sur les données",
+
+
+      /* ACCESSIBILITY LABELS */
+
+      "Portfolio home":
+        "Accueil du portfolio",
+
+      "Main navigation":
+        "Navigation principale",
+
+      "Analytical approach summary":
+        "Résumé de la démarche analytique",
+
+      "62.47 percent of reviewed late deliveries were dissatisfied":
+        "62,47 % des livraisons en retard ayant fait l'objet d'un avis ont généré une insatisfaction",
+
+      "9.31 percent of reviewed on-time or early deliveries were dissatisfied":
+        "9,31 % des livraisons effectuées à temps ou en avance ayant fait l'objet d'un avis ont généré une insatisfaction"
+
+    };
+
+
+    /* =========================================
+       SAVE ORIGINAL ENGLISH CONTENT
+       ========================================= */
+
+    const originalTitle = document.title;
+
+    const metaDescription = document.querySelector(
+      'meta[name="description"]'
+    );
+
+    const originalDescription = metaDescription
+      ? metaDescription.getAttribute("content")
+      : "";
+
+    const translatedTextNodes = [];
+
+    const walker = document.createTreeWalker(
+
+      document.body,
+
+      NodeFilter.SHOW_TEXT,
+
+      {
+        acceptNode: function (node) {
+
+          if (!node.parentElement) {
+            return NodeFilter.FILTER_REJECT;
+          }
+
+          if (
+            node.parentElement.closest(
+              "script, style, .language-switch"
+            )
+          ) {
+            return NodeFilter.FILTER_REJECT;
+          }
+
+          return NodeFilter.FILTER_ACCEPT;
+
+        }
+      }
+
+    );
+
+    let currentNode;
+
+    while ((currentNode = walker.nextNode())) {
+
+      const originalText = currentNode.nodeValue;
+
+      const normalizedText = originalText
+        .replace(/\s+/g, " ")
+        .trim();
+
+      if (
+        Object.prototype.hasOwnProperty.call(
+          translations,
+          normalizedText
+        )
+      ) {
+
+        const leadingSpace =
+          originalText.match(/^\s*/)[0];
+
+        const trailingSpace =
+          originalText.match(/\s*$/)[0];
+
+        translatedTextNodes.push({
+
+          node: currentNode,
+
+          english: originalText,
+
+          french:
+            leadingSpace +
+            translations[normalizedText] +
+            trailingSpace
+
+        });
+
+      }
+
+    }
+
+
+    /* =========================================
+       SAVE ACCESSIBILITY LABELS
+       ========================================= */
+
+    const translatedAttributes = [];
+
+    document.querySelectorAll("[aria-label]").forEach(
+
+      function (element) {
+
+        const englishLabel =
+          element.getAttribute("aria-label");
+
+        if (
+          Object.prototype.hasOwnProperty.call(
+            translations,
+            englishLabel
+          )
+        ) {
+
+          translatedAttributes.push({
+
+            element: element,
+
+            english: englishLabel,
+
+            french: translations[englishLabel]
+
+          });
+
+        }
+
+      }
+
+    );
+
+
+    /* =========================================
+       LANGUAGE BUTTONS
+       ========================================= */
+
+    const englishButton =
+      document.getElementById("language-en");
+
+    const frenchButton =
+      document.getElementById("language-fr");
+
+    const languageSwitch =
+      document.querySelector(".language-switch");
+
+
+    /* =========================================
+       SWITCH WEBSITE LANGUAGE
+       ========================================= */
+
+    function setLanguage(language) {
+
+      const isFrench = language === "fr";
+
+
+      /* Translate all website text */
+
+      translatedTextNodes.forEach(function (item) {
+
+        item.node.nodeValue = isFrench
+          ? item.french
+          : item.english;
+
+      });
+
+
+      /* Translate accessibility labels */
+
+      translatedAttributes.forEach(function (item) {
+
+        item.element.setAttribute(
+
+          "aria-label",
+
+          isFrench
+            ? item.french
+            : item.english
+
+        );
+
+      });
+
+
+      /* Set document language */
+
+      document.documentElement.lang =
+        isFrench ? "fr" : "en";
+
+
+      /* Translate browser tab title */
+
+      document.title = isFrench
+
+        ? "Portfolio de conseil et d'analyse de données | Des données à la décision"
+
+        : originalTitle;
+
+
+      /* Translate website description */
+
+      if (metaDescription) {
+
+        metaDescription.setAttribute(
+
+          "content",
+
+          isFrench
+
+            ? "Portfolio indépendant de conseil et d'analyse de données : résolution de problématiques métier, SQL, Python, Power BI, analyse statistique et recommandations fondées sur les données."
+
+            : originalDescription
+
+        );
+
+      }
+
+
+      /* Update language button appearance */
+
+      englishButton.classList.toggle(
+        "active",
+        !isFrench
+      );
+
+      frenchButton.classList.toggle(
+        "active",
+        isFrench
+      );
+
+
+      /* Update accessibility settings */
+
+      englishButton.setAttribute(
+        "aria-pressed",
+        String(!isFrench)
+      );
+
+      frenchButton.setAttribute(
+        "aria-pressed",
+        String(isFrench)
+      );
+
+      languageSwitch.setAttribute(
+
+        "aria-label",
+
+        isFrench
+          ? "Langue du site"
+          : "Website language"
+
+      );
+
+
+      /* Remember visitor's preferred language */
+
+      try {
+
+        localStorage.setItem(
+
+          "portfolioLanguage",
+
+          isFrench ? "fr" : "en"
+
+        );
+
+      } catch (error) {
+
+        // Language switching still works
+        // if browser storage is unavailable.
+
+      }
+
+    }
+
+
+    /* =========================================
+       BUTTON CLICK EVENTS
+       ========================================= */
+
+    englishButton.addEventListener(
+
+      "click",
+
+      function () {
+        setLanguage("en");
+      }
+
+    );
+
+    frenchButton.addEventListener(
+
+      "click",
+
+      function () {
+        setLanguage("fr");
+      }
+
+    );
+
+
+    /* =========================================
+       LOAD SAVED LANGUAGE
+       ========================================= */
+
+    let savedLanguage = "en";
+
+    try {
+
+      savedLanguage =
+        localStorage.getItem("portfolioLanguage") || "en";
+
+    } catch (error) {
+
+      savedLanguage = "en";
+
+    }
+
+    setLanguage(
+
+      savedLanguage === "fr" ? "fr" : "en"
+
+    );
+
+  })();
+
+  </script>
+
 </body>
 </html>
